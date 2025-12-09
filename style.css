@@ -1,0 +1,166 @@
+:root {
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --color-bg: #0f172a;
+    --color-panel: rgba(255, 255, 255, 0.1);
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-primary: #38bdf8;
+    --color-adenine: #ef4444;
+    /* Red */
+    --color-thymine: #3b82f6;
+    /* Blue */
+    --color-guanine: #22c55e;
+    /* Green */
+    --color-cytosine: #eab308;
+    /* Yellow */
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+#canvas-container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin: 0;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
+.controls-panel {
+    pointer-events: auto;
+    background: var(--color-panel);
+    backdrop-filter: blur(12px);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: fit-content;
+    max-width: 300px;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.dot.a {
+    background-color: var(--color-adenine);
+    color: var(--color-adenine);
+}
+
+.dot.t {
+    background-color: var(--color-thymine);
+    color: var(--color-thymine);
+}
+
+.dot.g {
+    background-color: var(--color-guanine);
+    color: var(--color-guanine);
+}
+
+.dot.c {
+    background-color: var(--color-cytosine);
+    color: var(--color-cytosine);
+}
+
+.dot.backbone {
+    background-color: #cbd5e1;
+    color: #cbd5e1;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .ui-container {
+        padding: 1rem;
+    }
+
+    .controls-panel {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

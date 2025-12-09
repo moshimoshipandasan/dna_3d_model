@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D DNA Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Import map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="ui-container">
+        <header>
+            <h1>DNA Structure Visualization</h1>
+            <p>Interactive 3D Model for Education</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="legend">
+                <div class="legend-item"><span class="dot a"></span> Adenine (A)</div>
+                <div class="legend-item"><span class="dot t"></span> Thymine (T)</div>
+                <div class="legend-item"><span class="dot g"></span> Guanine (G)</div>
+                <div class="legend-item"><span class="dot c"></span> Cytosine (C)</div>
+                <div class="legend-item"><span class="dot backbone"></span> Backbone</div>
+            </div>
+            <div class="controls">
+                <button id="toggle-rotation">Pause Rotation</button>
+                <button id="reset-view">Reset View</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
